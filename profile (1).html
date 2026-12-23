@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Профиль — mOuse Visual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --bg-card: #12161c;
+      --bg-card-hover: #171c24;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f5f8;
+      --text-muted: #98a2b3;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --accent-glow: rgba(34, 197, 94, 0.35);
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
+    [data-theme="blue"] {
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-glow: rgba(59, 130, 246, 0.35);
+    }
+
+    [data-theme="purple"] {
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.14);
+      --accent-glow: rgba(168, 85, 247, 0.35);
+    }
+
+    [data-theme="red"] {
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --accent-glow: rgba(239, 68, 68, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 50% -10%, var(--accent-soft), transparent 55%);
+    }
+
+    #snow-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 16, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #090b0e;
+      box-shadow: 0 6px 24px var(--accent-glow);
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 10px; }
+
+    main { padding: 48px 0 72px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .profile-layout { grid-template-columns: 1fr; }
+    }
+
+    .avatar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .avatar-circle {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      background: #090b0e;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 14px;
+      box-shadow: 0 0 28px var(--accent-soft);
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .field-group { margin-bottom: 16px; }
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #090b0e;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+
+    .mono-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      background: #090b0e;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      word-break: break-all;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .status-pill.inactive {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+
+    .inline-row { display: flex; gap: 8px; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      z-index: 80;
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo">mOuse <span>Visual</span></a>
+      <a href="index.html" class="btn btn-secondary btn-sm">← На главную</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="auth-section" class="card" style="max-width: 440px; margin: 30px auto;">
+      <h2 style="margin-bottom: 6px;">Профиль mOuse Visual</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">
+        Введите почту и пароль для регистрации или входа в личный кабинет.
+      </p>
+      <form onsubmit="handleAuth(event)">
+        <div class="field-group">
+          <label for="auth-email">Электронная почта</label>
+          <input type="email" id="auth-email" placeholder="player@example.com" required />
+        </div>
+        <div class="field-group">
+          <label for="auth-pass">Пароль</label>
+          <input type="password" id="auth-pass" placeholder="Минимум 4 символа" minlength="4" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Войти / Зарегистрироваться</button>
+      </form>
+    </div>
+
+    <div id="dashboard-section" class="profile-layout" style="display: none;">
+      <div class="card avatar-wrap">
+        <div class="avatar-circle" id="avatar-display">M</div>
+        <h3 id="display-nick" style="margin-bottom: 2px;">Игрок</h3>
+        <p id="display-email" style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 16px;">—</p>
+
+        <input type="file" id="avatar-input" accept="image/*" style="display: none;" onchange="uploadAvatar(event)" />
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('avatar-input').click()">Поставить аву</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="removeAvatar()">Удалить</button>
+        </div>
+
+        <div class="field-group" style="width: 100%; text-align: left;">
+          <label for="nick-input">Отображаемый ник</label>
+          <div class="inline-row">
+            <input type="text" id="nick-input" placeholder="Ваш ник" />
+            <button type="button" class="btn btn-secondary btn-sm" onclick="saveNickname()">Ок</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 8px;" onclick="logoutUser()">Выйти из аккаунта</button>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom: 18px;">Управление подпиской и HWID</h2>
+
+        <div class="field-group">
+          <label>Ваш уникальный UUID</label>
+          <div class="mono-box">
+            <span id="prof-uuid">—</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyUuid()">Копировать</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Активный тариф</label>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <span class="status-pill inactive" id="prof-plan">Не активен</span>
+            <a href="index.html#pricing" class="btn btn-primary btn-sm">Купить тариф</a>
+          </div>
+          <small id="plan-timer" style="color: var(--accent); display: none; margin-top: 6px; font-weight: 500;"></small>
+        </div>
+
+        <div class="field-group">
+          <label>Система HWID</label>
+          <div class="mono-box">
+            <span id="prof-hwid">Не привязан</span>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="bindHwid()">Привязать ПК</button>
+              <a href="index.html#pricing" class="btn btn-secondary btn-sm">Сбросить (149 ₽)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border);">
+          <label for="promo-input">Активация промокода (на 12 часов)</label>
+          <div class="inline-row">
+            <input type="text" id="promo-input" placeholder="Введите промокод (MV-XXXX-XXXX)" />
+            <button type="button" class="btn btn-primary" onclick="activatePromo()">Активировать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==========================================
+    // РАНДОМНЫЕ ПРОМОКОДЫ НА 12 ЧАСОВ (15 ШТУК)
+    // ==========================================
+    const PROMO_CODES_12H = [
+      "MV-WT2L-8PK3",
+      "MV-CBJW-AWY8",
+      "MV-GN6P-NZR5",
+      "MV-9GFR-XL2C",
+      "MV-87XA-TU5K",
+      "MV-KM4D-6ER6",
+      "MV-6K2M-KVPC",
+      "MV-YZYK-TYJF",
+      "MV-HV8Y-YQ22",
+      "MV-XU4E-J6VN",
+      "MV-H3LW-8FWK",
+      "MV-8T6L-BC62",
+      "MV-CARC-Z8K9",
+      "MV-28QF-68RE",
+      "MV-QZ6P-D3DD"
+    ];
+
+    const savedTheme = localStorage.getItem("mv_theme") || "green";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+
+    const snowEnabled = localStorage.getItem("mv_snow") !== "false";
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+    function resizeSnow() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+    for (let i = 0; i < 55; i++) {
+      flakes.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2.4 + 1, s: Math.random() * 0.8 + 0.3 });
+    }
+    function animateSnow() {
+      if (snowEnabled) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.s;
+          if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+        }
+        ctx.fill();
+      }
+      requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
+
+    function generateUUID() {
+      if (crypto && crypto.randomUUID) return crypto.randomUUID();
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0;
+        return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+      });
+    }
+
+    function getUser() {
+      try { return JSON.parse(localStorage.getItem("mv_user")); } catch { return null; }
+    }
+
+    function saveUser(user) {
+      localStorage.setItem("mv_user", JSON.stringify(user));
+      renderProfile();
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value.trim().toLowerCase();
+      const pass = document.getElementById("auth-pass").value;
+
+      const existing = getUser();
+      if (existing && existing.email === email) {
+        if (existing.pass !== pass) {
+          showToast("Неверный пароль");
+          return;
+        }
+        showToast("Вы вошли в профиль!");
+        renderProfile();
+        return;
+      }
+
+      const newUser = {
+        email,
+        pass,
+        nickname: email.split("@")[0],
+        avatar: null,
+        uuid: generateUUID(),
+        plan: null,
+        planExpiresAt: null,
+        hwid: "Не привязан",
+        usedPromos: []
+      };
+      saveUser(newUser);
+      showToast("Аккаунт создан! Уникальный UUID сгенерирован.");
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("mv_user");
+      renderProfile();
+      showToast("Вы вышли из аккаунта");
+    }
+
+    function uploadAvatar(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const c = document.createElement("canvas");
+          c.width = 256;
+          c.height = 256;
+          const cx = c.getContext("2d");
+          const size = Math.min(img.width, img.height);
+          const sx = (img.width - size) / 2;
+          const sy = (img.height - size) / 2;
+          cx.drawImage(img, sx, sy, size, size, 0, 0, 256, 256);
+          const user = getUser();
+          user.avatar = c.toDataURL("image/jpeg", 0.85);
+          saveUser(user);
+          showToast("Аватарка обновлена!");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeAvatar() {
+      const user = getUser();
+      if (!user) return;
+      user.avatar = null;
+      saveUser(user);
+      showToast("Аватарка удалена");
+    }
+
+    function saveNickname() {
+      const user = getUser();
+      const val = document.getElementById("nick-input").value.trim();
+      if (!user || !val) return;
+      user.nickname = val;
+      saveUser(user);
+      showToast("Ник сохранён!");
+    }
+
+    function bindHwid() {
+      const user = getUser();
+      if (!user) return;
+      if (user.hwid && user.hwid !== "Не привязан") {
+        showToast("HWID уже привязан к аккаунту!");
+        return;
+      }
+      const p1 = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const p2 = Math.random().toString(36).substring(2, 6).toUpperCase();
+      user.hwid = `MV-${p1}-${p2}-HWID`;
+      saveUser(user);
+      showToast("HWID привязан к аккаунту!");
+    }
+
+    function activatePromo() {
+      const user = getUser();
+      if (!user) return;
+      const code = document.getElementById("promo-input").value.trim().toUpperCase();
+      if (!code) return;
+
+      if (!PROMO_CODES_12H.includes(code)) {
+        showToast("Промокод не найден или недействителен");
+        return;
+      }
+
+      if (user.usedPromos && user.usedPromos.includes(code)) {
+        showToast("Этот промокод уже был активирован");
+        return;
+      }
+
+      const twelveHoursMs = 12 * 60 * 60 * 1000;
+      const baseTime = (user.planExpiresAt && user.planExpiresAt > Date.now()) ? user.planExpiresAt : Date.now();
+      user.planExpiresAt = baseTime + twelveHoursMs;
+      user.plan = "Пробный доступ (12 часов)";
+      user.usedPromos = [...(user.usedPromos || []), code];
+
+      saveUser(user);
+      document.getElementById("promo-input").value = "";
+      showToast(`Промокод ${code} активирован! Доступ выдан на 12 часов.`);
+    }
+
+    function copyUuid() {
+      const text = document.getElementById("prof-uuid").textContent;
+      navigator.clipboard.writeText(text);
+      showToast("UUID скопирован!");
+    }
+
+    function renderProfile() {
+      const user = getUser();
+      const authSec = document.getElementById("auth-section");
+      const dashSec = document.getElementById("dashboard-section");
+
+      if (!user) {
+        authSec.style.display = "block";
+        dashSec.style.display = "none";
+        return;
+      }
+
+      authSec.style.display = "none";
+      dashSec.style.display = "grid";
+
+      const nick = user.nickname || user.email.split("@")[0];
+      document.getElementById("display-nick").textContent = nick;
+      document.getElementById("display-email").textContent = user.email;
+      document.getElementById("nick-input").value = nick;
+      document.getElementById("prof-uuid").textContent = user.uuid;
+      document.getElementById("prof-hwid").textContent = user.hwid || "Не привязан";
+
+      const av = document.getElementById("avatar-display");
+      if (user.avatar) {
+        av.innerHTML = `<img src="${user.avatar}" alt="Avatar" />`;
+      } else {
+        av.textContent = nick.charAt(0).toUpperCase();
+      }
+
+      const planEl = document.getElementById("prof-plan");
+      const timerEl = document.getElementById("plan-timer");
+
+      if (user.planExpiresAt && user.planExpiresAt > Date.now()) {
+        const diffMs = user.planExpiresAt - Date.now();
+        const hrs = Math.floor(diffMs / (1000 * 60 * 60));
+        const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+        planEl.textContent = "Активен (12 ч.)";
+        planEl.classList.remove("inactive");
+        timerEl.style.display = "block";
+        timerEl.textContent = `Осталось: ${hrs} ч. ${mins} мин.`;
+      } else {
+        if (user.planExpiresAt && user.planExpiresAt <= Date.now()) {
+          user.plan = null;
+          user.planExpiresAt = null;
+          localStorage.setItem("mv_user", JSON.stringify(user));
+        }
+        planEl.textContent = "Не активен";
+        planEl.classList.add("inactive");
+        timerEl.style.display = "none";
+      }
+    }
+
+    renderProfile();
+    setInterval(renderProfile, 30000);
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+  </script>
+</body>
+</html>
