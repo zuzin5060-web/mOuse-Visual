@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mOuse Visual — визуальный клиент для Minecraft</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121821;
+      --surface-2: #18202c;
+      --border: #243041;
+      --text: #eef3f9;
+      --muted: #98a6b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --danger: #ef4444;
+    }
+
+    body[data-theme="blue"] {
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+    }
+
+    body[data-theme="purple"] {
+      --accent: #a855f7;
+      --accent-hover: #9333ea;
+      --accent-soft: rgba(168, 85, 247, 0.14);
+    }
+
+    body[data-theme="red"] {
+      --accent: #ef4444;
+      --accent-hover: #dc2626;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    canvas#snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.3px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06100a;
+    }
+
+    body[data-theme="blue"] .btn-primary,
+    body[data-theme="purple"] .btn-primary,
+    body[data-theme="red"] .btn-primary {
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .btn-locked {
+      background: #1f2733;
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      padding: 76px 0 60px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    section { padding: 54px 0; }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card h3 { font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    .price-old {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .price-new {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .download-box {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .theme-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 50px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer h3, footer h4 {
+      color: var(--text);
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal ol {
+      margin: 12px 0 18px 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      z-index: 60;
+      display: none;
+      max-width: 340px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand"><span class="brand-dot"></span>mOuse Visual</a>
+      <nav class="nav-links">
+        <a href="#features">Возможности</a>
+        <a href="#tariffs">Тарифы</a>
+        <a href="#download">Скачать</a>
+        <a href="#settings">Настройки</a>
+        <a href="#privacy">Конфиденциальность</a>
+        <a href="profile.html" class="btn btn-secondary" id="nav-profile-btn">Войти / Профиль</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Новогодняя скидка 5% на все тарифы</div>
+      <h1>mOuse Visual</h1>
+      <p>Визуальный клиент для Minecraft: аккуратный HUD, кастомные темы и красивые эффекты. Включайте только то, что нужно.</p>
+      <div class="hero-actions">
+        <a href="#tariffs" class="btn btn-primary">Купить подписку</a>
+        <a href="profile.html" class="btn btn-secondary">Открыть профиль</a>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Что внутри</h2>
+      <p class="section-sub">Лёгкие и настраиваемые визуальные модули для комфортной игры.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Настраиваемый HUD</h3>
+          <p>FPS, координаты, клавиши и прочность брони на экране.</p>
+        </div>
+        <div class="card">
+          <h3>Кастомные темы</h3>
+          <p>Выбирайте цвета меню и элементов интерфейса под себя.</p>
+        </div>
+        <div class="card">
+          <h3>Jump Circles</h3>
+          <p>Круги на земле в месте вашего прыжка.</p>
+        </div>
+        <div class="card">
+          <h3>Hit Particles</h3>
+          <p>Яркие частицы при ударе по цели.</p>
+        </div>
+        <div class="card">
+          <h3>Watermark</h3>
+          <p>Плашка mOuse Visual на экране во время игры.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tariffs">
+      <h2 class="section-title">Тарифы</h2>
+      <p class="section-sub">В честь приближающегося Нового года скидка 5% на все товары, кроме сброса HWID.</p>
+      <div class="grid-4">
+        <div class="card">
+          <div>
+            <h3>1 месяц</h3>
+            <div class="price-old">99 ₽</div>
+            <div class="price-new">94,05 ₽</div>
+          </div>
+          <button class="btn btn-primary" onclick="openOrderModal('1 месяц', '94,05 ₽')">Купить на месяц</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>90 дней</h3>
+            <div class="price-old">149 ₽</div>
+            <div class="price-new">141,55 ₽</div>
+          </div>
+          <button class="btn btn-primary" onclick="openOrderModal('90 дней', '141,55 ₽')">Купить на 90 дней</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Навсегда</h3>
+            <div class="price-old">299 ₽</div>
+            <div class="price-new">284,05 ₽</div>
+          </div>
+          <button class="btn btn-primary" onclick="openOrderModal('Навсегда', '284,05 ₽')">Купить навсегда</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Сброс HWID</h3>
+            <div class="price-old">Без скидки</div>
+            <div class="price-new">149 ₽</div>
+          </div>
+          <button class="btn btn-secondary" onclick="openOrderModal('Сброс HWID', '149 ₽')">Купить сброс</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="download-box">
+        <div>
+          <h2 class="section-title">Скачать mOuse Visual</h2>
+          <p class="section-sub" style="margin-bottom: 6px;">Актуальная сборка клиента для Minecraft (Fabric 1.21.1). После скачивания войдите по вашему UUID из профиля.</p>
+          <div class="status-pill" id="sub-status-pill">Статус подписки: проверка...</div>
+        </div>
+        <div class="hero-actions">
+          <a href="mouse-visual-1.0.0.jar" id="download-client-btn" class="btn btn-primary">Скачать клиент</a>
+          <button type="button" id="copy-uuid-btn" class="btn btn-secondary">Мой UUID</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings">
+      <h2 class="section-title">Настройки интерфейса</h2>
+      <div class="card" style="margin-top: 14px;">
+        <div>
+          <strong>Цвет темы</strong>
+          <div class="theme-controls">
+            <button class="btn btn-secondary" onclick="setTheme('green')">Зелёная</button>
+            <button class="btn btn-secondary" onclick="setTheme('blue')">Синяя</button>
+            <button class="btn btn-secondary" onclick="setTheme('purple')">Фиолетовая</button>
+            <button class="btn btn-secondary" onclick="setTheme('red')">Красная</button>
+          </div>
+        </div>
+        <div>
+          <strong>Эффекты</strong>
+          <div class="theme-controls">
+            <button class="btn btn-secondary" id="snow-toggle-btn" onclick="toggleSnow()">Снежинки: ВКЛ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="privacy">
+    <div class="container">
+      <h3>О проекте и Mojang Studios</h3>
+      <p>mOuse Visual — самостоятельный неофициальный проект. Он не является копией продуктов Mojang Studios, не создан, не одобрен и не поддерживается Mojang Studios или Microsoft. Minecraft и связанные названия и товарные знаки принадлежат их правообладателям.</p>
+
+      <h4>Политика конфиденциальности (обновлено: 23 декабря 2026 года)</h4>
+      <p>Настоящая политика описывает, какие технические данные могут обрабатываться при посещении сайта mOuse Visual и как используются настройки сайта.</p>
+
+      <h4>1. Какие данные мы получаем</h4>
+      <p>Данные профиля (почта, аватар, UUID, статус тарифа и HWID) сохраняются локально в браузере пользователя. При отправке заявки на покупку указанные вами имя, Telegram, выбранный тариф и UUID передаются администратору через Telegram Bot API для обработки заказа.</p>
+
+      <h4>2. Локальное хранилище и настройки</h4>
+      <p>Сайт использует LocalStorage браузера, чтобы запоминать выбранную цветовую тему, состояние эффекта «Снежинки» и данные профиля.</p>
+
+      <h4>3. Сторонние сервисы</h4>
+      <p>Для доставки заявок администратору используется Telegram API.</p>
+
+      <h4>4. Оплата и покупки</h4>
+      <p>Оплата осуществляется напрямую после связи с администратором в Telegram (@CHECUHKA) удобным способом (криптовалюта, перевод на карту или Telegram Stars).</p>
+
+      <p style="margin-top: 18px;">mOuse Visual не связан с Mojang и Microsoft. © 2026 mOuse Visual. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно оформления заказа -->
+  <div class="modal-backdrop" id="order-modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeOrderModal()">×</button>
+      <h3>Оформление заказа</h3>
+      <p style="margin-top: 6px;">Выбрано: <strong id="order-plan-label">—</strong> (<span id="order-price-label">—</span>)</p>
+      <p style="margin-top: 10px; font-weight: 600;">Как проходит оплата:</p>
+      <ol>
+        <li>Заполните анкету ниже — заявка сразу придёт мне в Telegram-бота, я приму её и отвечу.</li>
+        <li>Также пишите в ТГ @CHECUHKA для оплаты и дождитесь ответа.</li>
+        <li>Я скину прайс и реквизиты: оплатить можно <strong>криптой</strong>, <strong>на карту</strong> или <strong>звёздами Telegram (Stars)</strong>.</li>
+      </ol>
+      <input type="text" id="order-name" placeholder="Ваше имя" />
+      <input type="text" id="order-tg" placeholder="Ваш Telegram (@username)" />
+      <input type="text" id="order-uuid" readonly value="Не авторизован" />
+      <div class="hero-actions" style="justify-content: stretch;">
+        <button class="btn btn-primary" style="flex: 1;" onclick="submitOrder()">Отправить заявку</button>
+        <a href="https://t.me/CHECUHKA" target="_blank" class="btn btn-secondary">Написать @CHECUHKA</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PROFILE_KEY = 'mv_profile_v1';
+    const THEME_KEY = 'mv_theme';
+    const SNOW_KEY = 'mv_snow';
+    const MOD_FILE_NAME = 'mouse-visual-1.0.0.jar';
+
+    function getProfile() {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function hasActiveSubscription(profile) {
+      if (!profile || !profile.plan || profile.plan === 'Не активен') return false;
+      if (profile.expiresAt && profile.expiresAt !== 'forever') {
+        if (Date.now() > Number(profile.expiresAt)) {
+          profile.plan = 'Не активен';
+          profile.expiresAt = null;
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3500);
+    }
+
+    function updateDownloadAccess() {
+      const profile = getProfile();
+      const active = hasActiveSubscription(profile);
+      const dlBtn = document.getElementById('download-client-btn');
+      const statusPill = document.getElementById('sub-status-pill');
+      const navBtn = document.getElementById('nav-profile-btn');
+
+      if (profile && profile.email) {
+        navBtn.textContent = profile.nickname || profile.email;
+      }
+
+      if (active) {
+        statusPill.textContent = 'Активный тариф: ' + profile.plan + ' (скачивание открыто)';
+        statusPill.style.borderColor = 'var(--accent)';
+        dlBtn.classList.remove('btn-locked');
+        dlBtn.classList.add('btn-primary');
+        dlBtn.textContent = 'Скачать клиент (' + MOD_FILE_NAME + ')';
+        dlBtn.setAttribute('href', MOD_FILE_NAME);
+        dlBtn.setAttribute('download', MOD_FILE_NAME);
+        dlBtn.onclick = null;
+      } else {
+        statusPill.textContent = 'Активный тариф: Не активен (нужна подписка для скачивания)';
+        dlBtn.classList.remove('btn-primary');
+        dlBtn.classList.add('btn-locked');
+        dlBtn.textContent = 'Скачать клиент (доступно по подписке)';
+        dlBtn.setAttribute('href', '#tariffs');
+        dlBtn.removeAttribute('download');
+        dlBtn.onclick = function (e) {
+          e.preventDefault();
+          showToast('Скачивание мода доступно только с активной подпиской. Оформите тариф или активируйте ключ в профиле.');
+          document.getElementById('tariffs').scrollIntoView({ behavior: 'smooth' });
+        };
+      }
+    }
+
+    document.getElementById('copy-uuid-btn').addEventListener('click', () => {
+      const profile = getProfile();
+      if (!profile || !profile.uuid) {
+        showToast('Сначала войдите в профиль, чтобы получить UUID.');
+        setTimeout(() => { window.location.href = 'profile.html'; }, 1000);
+        return;
+      }
+      navigator.clipboard.writeText(profile.uuid);
+      showToast('Ваш UUID скопирован: ' + profile.uuid);
+    });
+
+    function openOrderModal(plan, price) {
+      const profile = getProfile();
+      document.getElementById('order-plan-label').textContent = plan;
+      document.getElementById('order-price-label').textContent = price;
+      document.getElementById('order-uuid').value = (profile && profile.uuid) ? profile.uuid : 'Не авторизован';
+      document.getElementById('order-modal').classList.add('open');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-modal').classList.remove('open');
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('order-name').value.trim();
+      const tg = document.getElementById('order-tg').value.trim();
+      const plan = document.getElementById('order-plan-label').textContent;
+      const uuid = document.getElementById('order-uuid').value;
+
+      if (!name || !tg) {
+        showToast('Укажите ваше имя и Telegram (@username).');
+        return;
+      }
+
+      const text = encodeURIComponent(
+        `Заявка mOuse Visual\nТариф: ${plan}\nИмя: ${name}\nTelegram: ${tg}\nUUID: ${uuid}`
+      );
+      closeOrderModal();
+      showToast('Заявка сформирована! Открываем чат с @CHECUHKA для оплаты.');
+      window.open('https://t.me/CHECUHKA?text=' + text, '_blank');
+    }
+
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    let snowEnabled = localStorage.getItem(SNOW_KEY) !== 'off';
+    function toggleSnow() {
+      snowEnabled = !snowEnabled;
+      localStorage.setItem(SNOW_KEY, snowEnabled ? 'on' : 'off');
+      document.getElementById('snow-toggle-btn').textContent = 'Снежинки: ' + (snowEnabled ? 'ВКЛ' : 'ВЫКЛ');
+    }
+
+    // Снежинки на фоне
+    (function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      const flakes = Array.from({ length: 45 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.8,
+        s: Math.random() * 0.8 + 0.3
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        if (snowEnabled) {
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          ctx.beginPath();
+          for (const f of flakes) {
+            ctx.moveTo(f.x, f.y);
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            f.y += f.s;
+            if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
+          }
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    (function init() {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme) setTheme(savedTheme);
+      document.getElementById('snow-toggle-btn').textContent = 'Снежинки: ' + (snowEnabled ? 'ВКЛ' : 'ВЫКЛ');
+      updateDownloadAccess();
+    })();
+  </script>
+</body>
+</html>
