@@ -75,6 +75,43 @@ table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:14px;bor
 .big{font:800 clamp(4rem,18vw,10rem)/1.1 Unbounded,sans-serif;color:var(--accent);text-shadow:0 0 60px var(--accent)}
 .flinks{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>#m3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.card{backdrop-filter:blur(3px)!important;background:color-mix(in srgb,var(--card) 68%,transparent)!important}</style>
+<style id="v2">
+:root{--bg:#04110d;--card:#0a1d17;--line:#17382c;--accent:#2ee6a6;--text:#eafff6;--muted:#8fb3a5}
+html{font-size:14px;background:var(--bg)}
+body{background:radial-gradient(70% 45% at 50% 0,color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%) fixed}
+#bg3d{opacity:.35!important}#m3d{opacity:.7}
+header{max-width:880px;padding:7px 8px 7px 18px}
+.wrap{max-width:920px;padding:40px 18px}
+.hero{min-height:440px;gap:28px}h1{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.02em}
+h2{font-size:1.35rem}.card{border-radius:16px!important;padding:20px;box-shadow:none!important}
+.card:hover{box-shadow:0 0 28px color-mix(in srgb,var(--accent) 15%,transparent)!important}
+.btn{padding:10px 18px;border-radius:12px}.btn-primary{color:#04110d}
+header,.scene,.demo{border-radius:18px}.scene{height:320px}.price{font-size:1.8rem}
+.grid,.bento{gap:12px}input{border-radius:12px!important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style id="v3">
+body::before{content:"";position:fixed;inset:0;z-index:-2;opacity:.04;background:var(--accent);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ctext x='20' y='55' font-size='34' font-weight='900' font-family='sans-serif'%3EM%3C/text%3E%3C/svg%3E")}
+header{max-width:780px;border-radius:24px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.script{font-family:'Great Vibes',cursive;color:var(--accent);font-weight:400;font-size:1.45em;line-height:.9}
+.card{border-radius:26px!important;border-color:color-mix(in srgb,var(--text) 10%,transparent);outline:1px solid color-mix(in srgb,var(--text) 6%,transparent);outline-offset:7px}
+.grid,.bento,.faq{gap:28px}
+.lead{text-align:center;padding-top:70px}.lead h1{font-size:clamp(1.8rem,4.4vw,3rem)}.lead p{color:var(--muted);max-width:460px;margin:0 auto 24px}.lead .actions,.lead .chips{justify-content:center}
+.menu{max-width:720px;margin:48px auto 0;display:grid;grid-template-columns:180px 1fr;text-align:left;overflow:hidden;padding:0;mask-image:linear-gradient(#000 70%,transparent)}
+.menu aside{padding:18px;border-right:1px solid var(--line)}.menu div>div,.menu aside span{display:block;padding:11px 14px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line)}
+.menu aside span:first-of-type{border-color:var(--accent)}.menu>div{padding:18px}.menu div>div{display:flex;justify-content:space-between}
+.menu i{width:30px;height:16px;border-radius:9px;background:var(--accent)}
+.title{text-align:center;margin-bottom:38px}.title b{display:inline-block;padding:8px 18px;border-radius:12px;background:var(--accent);color:var(--bg);font-size:.9rem}
+.title h2{font-size:clamp(1.8rem,5vw,3.4rem);margin:16px 0 0;font-weight:800}
+.plans{grid-template-columns:repeat(3,1fr);align-items:center}.plans .plan:nth-child(1){order:1}.plans .plan:nth-child(2){order:3}.plans .plan:nth-child(3){order:2}
+.plan{position:relative}.plan.hit{padding-block:38px}.plan.hit::before{content:"Самое выгодное!";position:absolute;top:-16px;left:50%;translate:-50%;white-space:nowrap;padding:5px 18px;border-radius:12px;background:var(--accent);color:var(--bg);font-weight:800}
+.faq{columns:2}.faq details{break-inside:avoid;margin-bottom:28px}summary{color:var(--accent)}
+footer{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left;max-width:1000px;margin:auto;padding:48px 20px 90px}
+footer a{display:block;color:var(--muted)}footer a:hover{color:var(--accent)}footer strong{display:block;color:var(--text);margin-bottom:8px}
+@media(max-width:700px){.plans,footer{grid-template-columns:1fr}.faq{columns:1}.menu{grid-template-columns:1fr}.menu aside{display:none}}
+</style>
 </head>
 <body>
 <header>
@@ -87,8 +124,10 @@ table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:14px;bor
 </header>
 <section class="wrap doc"><h2>Пользовательское соглашение</h2><div class="card"><h3>1. О чём соглашение</h3><p>Соглашение действует между продавцом [ФИО или название, контакты, ИНН] и пользователем mOuse Visual. Оплачивая или используя мод, пользователь принимает эти условия.</p></div><div class="card"><h3>2. Что вы получаете</h3><p>Доступ к визуальному моду для Minecraft (Fabric 1.21.1) на срок выбранного тарифа: 30 дней, 90 дней или бессрочно.</p></div><div class="card"><h3>3. Оплата и активация</h3><p>Оплата принимается через Telegram @CHECUHKA. После оплаты выдаётся ключ, который активируется в личном кабинете.</p></div><div class="card"><h3>4. Ключ и HWID</h3><p>Ключ и подписка предназначены для одного пользователя. Передавать и перепродавать их, а также распространять файл мода нельзя.</p></div><div class="card"><h3>5. Возврат средств</h3><p>[Опиши, в каких случаях и в какой срок возвращаются деньги.] Права, которые даёт покупателю закон, сохраняются.</p></div><div class="card"><h3>6. Правила серверов</h3><p>Некоторые серверы запрещают сторонние моды. Перед игрой проверьте правила сервера: за блокировку аккаунта отвечает пользователь.</p></div><div class="card"><h3>7. Данные</h3><p>Для работы используются HWID и переписка в Telegram. [Укажи, где и как долго хранятся данные и как их удалить.]</p></div><div class="card"><h3>8. Прочее</h3><p>Для лиц младше 18 лет покупка возможна с согласия родителей. Mojang и Microsoft не связаны с этим проектом. Дата редакции: [дата].</p></div></section>
 <footer>
-  mOuse Visual © 2026 • Поддержка и покупка ключей: <a href="https://t.me/CHECUHKA" target="_blank" style="color:var(--accent)">@CHECUHKA</a>
-<div class="flinks"><a href="terms.html">Пользовательское соглашение</a><a href="thanks.html">Я оплатил</a></div></footer>
+<div><a href="index.html" style="font:800 1.3rem Unbounded,sans-serif;color:var(--text)">mOuse <span style="color:var(--accent)">Visual</span></a>© Все права защищены 2026<a href="https://t.me/CHECUHKA" target="_blank" rel="noopener">Telegram @CHECUHKA</a></div>
+<div><strong>Навигация</strong><a href="index.html">Главная</a><a href="index.html#features">Преимущества</a><a href="tariffs.html">Тарифы</a><a href="index.html#faq">FAQ</a></div>
+<div><strong>Аккаунт</strong><a href="profile.html">Личный кабинет</a><a href="terms.html">Пользовательское соглашение</a><a href="thanks.html">Я оплатил</a></div>
+</footer>
 <canvas id="bg3d"></canvas>
 <script>
 (function(){
@@ -142,6 +181,48 @@ table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:14px;bor
     requestAnimationFrame(draw);
   }
   draw();
+})();
+</script>
+<canvas id="m3d" aria-hidden="true"></canvas>
+<script>
+(function(){
+const c=document.getElementById('m3d'),x=c.getContext('2d');
+const P=[[-1,1],[-1,-1],[-.55,-1],[0,-.2],[.55,-1],[1,-1],[1,1],[.58,1],[.58,-.2],[0,.6],[-.58,-.2],[-.58,1]];
+let w,h,mx=0,my=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);if(still)draw(0)}
+addEventListener('pointermove',e=>{mx=e.clientX/w-.5;my=e.clientY/h-.5});
+function draw(t){
+ x.clearRect(0,0,w,h);
+ const col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#2ee6a6';
+ const a=still?.45:Math.sin(t/2200)*.65+mx*.5,b=still?-.1:Math.sin(t/3100)*.12-my*.35;
+ const s=Math.min(w*.22,h*.2),cy=h/2+(still?0:Math.sin(t/1400)*12);
+ const pr=(p,z)=>{let X=p[0]*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-p[0]*Math.sin(a),Y=p[1]*Math.cos(b)-Z*Math.sin(b);Z=p[1]*Math.sin(b)+Z*Math.cos(b);const k=4/(4+Z);return[w/2+X*s*k,cy+Y*s*k,Z]};
+ const F=P.map(p=>pr(p,-.32)),B=P.map(p=>pr(p,.32));
+ const depth=q=>q.reduce((n,p)=>n+p[2],0)/q.length;
+ function face(q,fill,glow){x.beginPath();q.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();
+  x.fillStyle='#04110d';x.globalAlpha=.85;x.fill();x.fillStyle=col;x.globalAlpha=fill;x.fill();
+  x.strokeStyle=col;x.globalAlpha=.75;x.lineWidth=1.5;x.shadowColor=col;x.shadowBlur=glow;x.stroke();x.shadowBlur=0}
+ const caps=[F,B].sort((m,n)=>depth(n)-depth(m));
+ face(caps[0],.05,0);
+ P.map((_,i)=>{const j=(i+1)%P.length;return{q:[F[i],F[j],B[j],B[i]],v:.06+.2*Math.abs(Math.sin(Math.atan2(P[j][1]-P[i][1],P[j][0]-P[i][0])+a+.6))}})
+  .sort((m,n)=>depth(n.q)-depth(m.q)).forEach(f=>face(f.q,f.v,0));
+ face(caps[1],.32,28);x.globalAlpha=1;
+ if(!still)requestAnimationFrame(draw);
+}
+addEventListener('resize',size);size();if(!still)requestAnimationFrame(draw);
+})();
+</script>
+<script>
+(function(){
+const T={emerald:['Изумруд','#2ee6a6','#04110d','#0a1d17','#17382c'],violet:['Аметист','#9d7bff','#08070d','#12101c','#262236'],ruby:['Рубин','#ff5c7a','#14060a','#270d15','#52202e'],ice:['Лёд','#5cc8ff','#040d17','#0b1c2e','#1b3b5a'],gold:['Золото','#ffc857','#120d03','#241b09','#4b3a17']};
+const gear=document.createElement('button'),panel=document.createElement('div'),bar=document.createElement('div');
+gear.type='button';gear.className='gear';gear.textContent='⚙ Настройки';panel.className='panel';panel.hidden=true;panel.innerHTML='<b>Тема</b>';bar.className='themes';
+function theme(k){if(!T[k])k='emerald';['--accent','--bg','--card','--line'].forEach((v,i)=>document.documentElement.style.setProperty(v,T[k][i+1]));
+bar.querySelectorAll('.dot').forEach(d=>d.setAttribute('aria-pressed',d.dataset.k===k));try{localStorage.setItem('mv_theme',k)}catch(e){}
+dispatchEvent(new Event('resize'))}
+for(const k in T){const b=document.createElement('button');b.type='button';b.className='dot';b.dataset.k=k;b.title=b.ariaLabel='Тема «'+T[k][0]+'»';b.style.background=T[k][1];b.onclick=()=>theme(k);bar.append(b)}
+panel.append(bar);gear.onclick=()=>panel.hidden=!panel.hidden;document.body.append(gear,panel);
+let cur='emerald';try{cur=localStorage.getItem('mv_theme')||cur}catch(e){}theme(cur);
 })();
 </script>
 </body>

@@ -82,6 +82,43 @@ input{flex:1;min-width:220px;padding:14px 22px;border-radius:99px;border:1px sol
 .download-box{display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:18px;padding:22px;border-radius:22px;background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid var(--accent)}
 .msg{margin-top:12px;padding-left:8px}h1{font-size:clamp(1.6rem,4vw,2.2rem)}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>#m3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.card{backdrop-filter:blur(3px)!important;background:color-mix(in srgb,var(--card) 68%,transparent)!important}</style>
+<style id="v2">
+:root{--bg:#04110d;--card:#0a1d17;--line:#17382c;--accent:#2ee6a6;--text:#eafff6;--muted:#8fb3a5}
+html{font-size:14px;background:var(--bg)}
+body{background:radial-gradient(70% 45% at 50% 0,color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%) fixed}
+#bg3d{opacity:.35!important}#m3d{opacity:.7}
+header{max-width:880px;padding:7px 8px 7px 18px}
+.wrap{max-width:920px;padding:40px 18px}
+.hero{min-height:440px;gap:28px}h1{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.02em}
+h2{font-size:1.35rem}.card{border-radius:16px!important;padding:20px;box-shadow:none!important}
+.card:hover{box-shadow:0 0 28px color-mix(in srgb,var(--accent) 15%,transparent)!important}
+.btn{padding:10px 18px;border-radius:12px}.btn-primary{color:#04110d}
+header,.scene,.demo{border-radius:18px}.scene{height:320px}.price{font-size:1.8rem}
+.grid,.bento{gap:12px}input{border-radius:12px!important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style id="v3">
+body::before{content:"";position:fixed;inset:0;z-index:-2;opacity:.04;background:var(--accent);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ctext x='20' y='55' font-size='34' font-weight='900' font-family='sans-serif'%3EM%3C/text%3E%3C/svg%3E")}
+header{max-width:780px;border-radius:24px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+.script{font-family:'Great Vibes',cursive;color:var(--accent);font-weight:400;font-size:1.45em;line-height:.9}
+.card{border-radius:26px!important;border-color:color-mix(in srgb,var(--text) 10%,transparent);outline:1px solid color-mix(in srgb,var(--text) 6%,transparent);outline-offset:7px}
+.grid,.bento,.faq{gap:28px}
+.lead{text-align:center;padding-top:70px}.lead h1{font-size:clamp(1.8rem,4.4vw,3rem)}.lead p{color:var(--muted);max-width:460px;margin:0 auto 24px}.lead .actions,.lead .chips{justify-content:center}
+.menu{max-width:720px;margin:48px auto 0;display:grid;grid-template-columns:180px 1fr;text-align:left;overflow:hidden;padding:0;mask-image:linear-gradient(#000 70%,transparent)}
+.menu aside{padding:18px;border-right:1px solid var(--line)}.menu div>div,.menu aside span{display:block;padding:11px 14px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line)}
+.menu aside span:first-of-type{border-color:var(--accent)}.menu>div{padding:18px}.menu div>div{display:flex;justify-content:space-between}
+.menu i{width:30px;height:16px;border-radius:9px;background:var(--accent)}
+.title{text-align:center;margin-bottom:38px}.title b{display:inline-block;padding:8px 18px;border-radius:12px;background:var(--accent);color:var(--bg);font-size:.9rem}
+.title h2{font-size:clamp(1.8rem,5vw,3.4rem);margin:16px 0 0;font-weight:800}
+.plans{grid-template-columns:repeat(3,1fr);align-items:center}.plans .plan:nth-child(1){order:1}.plans .plan:nth-child(2){order:3}.plans .plan:nth-child(3){order:2}
+.plan{position:relative}.plan.hit{padding-block:38px}.plan.hit::before{content:"Самое выгодное!";position:absolute;top:-16px;left:50%;translate:-50%;white-space:nowrap;padding:5px 18px;border-radius:12px;background:var(--accent);color:var(--bg);font-weight:800}
+.faq{columns:2}.faq details{break-inside:avoid;margin-bottom:28px}summary{color:var(--accent)}
+footer{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left;max-width:1000px;margin:auto;padding:48px 20px 90px}
+footer a{display:block;color:var(--muted)}footer a:hover{color:var(--accent)}footer strong{display:block;color:var(--text);margin-bottom:8px}
+@media(max-width:700px){.plans,footer{grid-template-columns:1fr}.faq{columns:1}.menu{grid-template-columns:1fr}.menu aside{display:none}}
+</style>
 </head>
 <body>
 <header>
@@ -143,7 +180,11 @@ input{flex:1;min-width:220px;padding:14px 22px;border-radius:99px;border:1px sol
     <div id="hwidMsg" class="msg"></div>
   </div>
 </main>
-<footer>mOuse Visual © 2026<div class="flinks"><a href="terms.html">Пользовательское соглашение</a><a href="thanks.html">Я оплатил</a></div></footer>
+<footer>
+<div><a href="index.html" style="font:800 1.3rem Unbounded,sans-serif;color:var(--text)">mOuse <span style="color:var(--accent)">Visual</span></a>© Все права защищены 2026<a href="https://t.me/CHECUHKA" target="_blank" rel="noopener">Telegram @CHECUHKA</a></div>
+<div><strong>Навигация</strong><a href="index.html">Главная</a><a href="index.html#features">Преимущества</a><a href="tariffs.html">Тарифы</a><a href="index.html#faq">FAQ</a></div>
+<div><strong>Аккаунт</strong><a href="profile.html">Личный кабинет</a><a href="terms.html">Пользовательское соглашение</a><a href="thanks.html">Я оплатил</a></div>
+</footer>
 <script>
   const CODES = {
     "MOUSE12H": { name: "Тест (12 часов)", hours: 12 },
@@ -211,9 +252,7 @@ input{flex:1;min-width:220px;padding:14px 22px;border-radius:99px;border:1px sol
     "MVPERM-51B6-Z90B": { name: "Навсегда (Lifetime)", hours: 0 }
   };
 
-  const DEFAULT_HWIDS = [
-    "MV-D64A-D47C-HWID"
-  ];
+  const DEFAULT_HWIDS = ["MV-D64A-D47C-HWID", "MV-277B-838E-HWID", "MV-16F7-80DB-HWID", "MV-2801-FBBE-HWID", "MV-8FAF-325A-HWID", "MV-7805-8F29-HWID", "MV-63D1-0DDF-HWID", "MV-AAB7-61B3-HWID", "MV-B350-F945-HWID", "MV-D754-CE2F-HWID", "MV-4BBA-D341-HWID", "MV-2C8F-CEFD-HWID", "MV-D1E9-BB1F-HWID", "MV-B5F7-B96C-HWID", "MV-B5C9-3A4A-HWID", "MV-A897-BE7F-HWID", "MV-F26A-6153-HWID", "MV-DA3F-7032-HWID", "MV-9C3F-3060-HWID", "MV-E538-BD13-HWID", "MV-242F-BA68-HWID", "MV-A922-A941-HWID", "MV-69DF-1AEE-HWID", "MV-1AC2-65FC-HWID", "MV-55BF-EE01-HWID", "MV-1272-5242-HWID", "MV-9D2D-1840-HWID", "MV-1DE9-990D-HWID", "MV-80AE-D790-HWID", "MV-E26E-6D6F-HWID", "MV-FEEB-6BAE-HWID", "MV-922A-B821-HWID", "MV-75B0-4A80-HWID", "MV-7109-0C66-HWID", "MV-FE92-71E8-HWID", "MV-73D3-9AC6-HWID", "MV-BFA6-8B5A-HWID", "MV-C3B9-CAB1-HWID", "MV-8D6D-0754-HWID", "MV-5F6A-FDC9-HWID", "MV-3CFA-3A1E-HWID", "MV-F0C8-318F-HWID", "MV-BDA1-D9AB-HWID", "MV-11B7-C5DC-HWID", "MV-60E2-C807-HWID", "MV-ADC5-38D6-HWID", "MV-C306-7332-HWID", "MV-9A52-63AD-HWID", "MV-04AF-C86D-HWID", "MV-E7FF-D5CC-HWID", "MV-0757-AD7A-HWID", "MV-CA47-E655-HWID", "MV-BA39-69AA-HWID", "MV-42D6-5D57-HWID", "MV-1F70-E9B7-HWID", "MV-C668-850E-HWID", "MV-C99B-DDD2-HWID", "MV-01DD-CDAC-HWID", "MV-5397-3AD5-HWID", "MV-4884-E05A-HWID", "MV-52B1-4C50-HWID", "MV-7382-3034-HWID", "MV-D814-C753-HWID", "MV-8D02-A409-HWID", "MV-D3B0-8271-HWID", "MV-C851-64D7-HWID", "MV-A115-DCE7-HWID", "MV-90D3-4B4E-HWID", "MV-E87C-7630-HWID", "MV-E8BA-C221-HWID", "MV-160C-E25B-HWID", "MV-600A-03FD-HWID", "MV-28C6-A83E-HWID", "MV-00D9-206B-HWID", "MV-633A-9282-HWID", "MV-6BF9-B48D-HWID", "MV-D007-40D3-HWID", "MV-3A21-D13B-HWID", "MV-7077-707D-HWID", "MV-1392-8CF6-HWID", "MV-7783-78F2-HWID", "MV-BEC3-9BA2-HWID", "MV-159A-729A-HWID", "MV-7023-7EB0-HWID", "MV-1151-C6B3-HWID", "MV-8D48-FA21-HWID", "MV-4D90-A041-HWID", "MV-F526-E004-HWID", "MV-0163-52F3-HWID", "MV-ACF5-7AC6-HWID", "MV-8EBD-E8C6-HWID", "MV-B90A-FAC7-HWID", "MV-0B53-6F6A-HWID", "MV-F884-5DEB-HWID", "MV-B456-D71E-HWID", "MV-ABA7-5F77-HWID", "MV-BA5D-E480-HWID", "MV-06B8-C82B-HWID", "MV-2DCB-3B3C-HWID", "MV-4D9D-5129-HWID", "MV-5EC6-7DDC-HWID", "MV-DF85-1E4D-HWID", "MV-704F-81E8-HWID", "MV-BC1F-BDDB-HWID", "MV-9994-FEBF-HWID", "MV-CD29-9DFE-HWID", "MV-2149-91DB-HWID", "MV-A10D-84AB-HWID", "MV-46B6-F899-HWID", "MV-71A5-5958-HWID", "MV-5646-79B1-HWID", "MV-DFA6-5E8C-HWID", "MV-508A-8EFB-HWID", "MV-0932-1829-HWID", "MV-3360-E7F3-HWID", "MV-F987-9B33-HWID", "MV-4314-A30C-HWID", "MV-883F-E191-HWID", "MV-6FFB-925C-HWID", "MV-1FFA-7414-HWID", "MV-E0CB-B531-HWID", "MV-1AAA-DE51-HWID", "MV-B465-96DF-HWID", "MV-F962-54B5-HWID", "MV-CB89-634B-HWID", "MV-02E5-2891-HWID", "MV-D6E4-C323-HWID", "MV-31E8-3EA0-HWID", "MV-524E-FDE8-HWID", "MV-6BE9-7326-HWID", "MV-4113-0CFD-HWID", "MV-CF5C-D4DC-HWID", "MV-5021-67AC-HWID", "MV-1BAB-45E8-HWID", "MV-1AA3-D1AD-HWID", "MV-EA8E-678A-HWID", "MV-6C9A-DC46-HWID", "MV-6724-E4A7-HWID", "MV-01B1-B314-HWID", "MV-7E0A-10A7-HWID", "MV-85F4-F854-HWID", "MV-D57A-C089-HWID", "MV-55DB-E6BA-HWID", "MV-4ABB-259E-HWID", "MV-F128-519E-HWID", "MV-4A53-4E9E-HWID", "MV-0DC1-2CC7-HWID", "MV-E7DC-55E8-HWID", "MV-3BB4-94B5-HWID", "MV-5FAB-C766-HWID", "MV-DB58-4A81-HWID", "MV-7C79-116C-HWID", "MV-5F82-C850-HWID", "MV-4B8E-EC42-HWID", "MV-BDAD-EE23-HWID", "MV-5056-2EA2-HWID", "MV-1720-7A85-HWID", "MV-A2F5-CABB-HWID", "MV-07C4-F53C-HWID", "MV-6EDA-8A43-HWID", "MV-CD06-0E49-HWID", "MV-CF24-AAB6-HWID", "MV-2ED0-54AB-HWID", "MV-5D8F-075D-HWID", "MV-8BD3-6AA0-HWID", "MV-F767-C12A-HWID", "MV-2E1A-5F87-HWID", "MV-EA29-2460-HWID", "MV-6737-31EF-HWID", "MV-79ED-6F9B-HWID", "MV-AC6E-896A-HWID", "MV-1D30-D5CE-HWID", "MV-C44A-6A16-HWID", "MV-7149-8C6E-HWID", "MV-ADEF-03F4-HWID", "MV-7645-6E08-HWID", "MV-9A13-A981-HWID", "MV-C64F-7BAC-HWID", "MV-DDC9-A879-HWID", "MV-6515-CCC9-HWID", "MV-9BE2-5060-HWID", "MV-FB59-A0AD-HWID", "MV-9978-2178-HWID", "MV-7C5C-B280-HWID", "MV-DF0A-8ECB-HWID", "MV-26EA-2D3E-HWID", "MV-A27F-6095-HWID", "MV-25D9-0176-HWID", "MV-BA09-CB6D-HWID", "MV-63C0-0606-HWID", "MV-EED9-1A3A-HWID", "MV-1F95-9EB1-HWID", "MV-39A4-5125-HWID", "MV-A2FC-DD2A-HWID", "MV-9B75-CF11-HWID", "MV-AF1B-5039-HWID", "MV-AB31-BFF7-HWID", "MV-4DFC-A077-HWID", "MV-C310-1EB7-HWID", "MV-E3EF-F031-HWID", "MV-B133-3569-HWID"];
 
   function isRemembered() {
     return localStorage.getItem('mv_remember') !== '0';
@@ -339,7 +378,8 @@ input{flex:1;min-width:220px;padding:14px 22px;border-radius:99px;border:1px sol
       const res = await fetch('./hwid.txt?t=' + Date.now());
       if (res.ok) {
         const text = await res.text();
-        lines = text.split(/\r?\n/).map(l => l.trim().toUpperCase()).filter(Boolean);
+        const list = text.split(/\r?\n/).map(l => l.trim().toUpperCase()).filter(Boolean);
+        if (list.some(l => l.endsWith('-HWID'))) lines = list;
       }
     } catch (e) {}
 
@@ -421,6 +461,48 @@ input{flex:1;min-width:220px;padding:14px 22px;border-radius:99px;border:1px sol
     requestAnimationFrame(draw);
   }
   draw();
+})();
+</script>
+<canvas id="m3d" aria-hidden="true"></canvas>
+<script>
+(function(){
+const c=document.getElementById('m3d'),x=c.getContext('2d');
+const P=[[-1,1],[-1,-1],[-.55,-1],[0,-.2],[.55,-1],[1,-1],[1,1],[.58,1],[.58,-.2],[0,.6],[-.58,-.2],[-.58,1]];
+let w,h,mx=0,my=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);if(still)draw(0)}
+addEventListener('pointermove',e=>{mx=e.clientX/w-.5;my=e.clientY/h-.5});
+function draw(t){
+ x.clearRect(0,0,w,h);
+ const col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#2ee6a6';
+ const a=still?.45:Math.sin(t/2200)*.65+mx*.5,b=still?-.1:Math.sin(t/3100)*.12-my*.35;
+ const s=Math.min(w*.22,h*.2),cy=h/2+(still?0:Math.sin(t/1400)*12);
+ const pr=(p,z)=>{let X=p[0]*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-p[0]*Math.sin(a),Y=p[1]*Math.cos(b)-Z*Math.sin(b);Z=p[1]*Math.sin(b)+Z*Math.cos(b);const k=4/(4+Z);return[w/2+X*s*k,cy+Y*s*k,Z]};
+ const F=P.map(p=>pr(p,-.32)),B=P.map(p=>pr(p,.32));
+ const depth=q=>q.reduce((n,p)=>n+p[2],0)/q.length;
+ function face(q,fill,glow){x.beginPath();q.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();
+  x.fillStyle='#04110d';x.globalAlpha=.85;x.fill();x.fillStyle=col;x.globalAlpha=fill;x.fill();
+  x.strokeStyle=col;x.globalAlpha=.75;x.lineWidth=1.5;x.shadowColor=col;x.shadowBlur=glow;x.stroke();x.shadowBlur=0}
+ const caps=[F,B].sort((m,n)=>depth(n)-depth(m));
+ face(caps[0],.05,0);
+ P.map((_,i)=>{const j=(i+1)%P.length;return{q:[F[i],F[j],B[j],B[i]],v:.06+.2*Math.abs(Math.sin(Math.atan2(P[j][1]-P[i][1],P[j][0]-P[i][0])+a+.6))}})
+  .sort((m,n)=>depth(n.q)-depth(m.q)).forEach(f=>face(f.q,f.v,0));
+ face(caps[1],.32,28);x.globalAlpha=1;
+ if(!still)requestAnimationFrame(draw);
+}
+addEventListener('resize',size);size();if(!still)requestAnimationFrame(draw);
+})();
+</script>
+<script>
+(function(){
+const T={emerald:['Изумруд','#2ee6a6','#04110d','#0a1d17','#17382c'],violet:['Аметист','#9d7bff','#08070d','#12101c','#262236'],ruby:['Рубин','#ff5c7a','#14060a','#270d15','#52202e'],ice:['Лёд','#5cc8ff','#040d17','#0b1c2e','#1b3b5a'],gold:['Золото','#ffc857','#120d03','#241b09','#4b3a17']};
+const gear=document.createElement('button'),panel=document.createElement('div'),bar=document.createElement('div');
+gear.type='button';gear.className='gear';gear.textContent='⚙ Настройки';panel.className='panel';panel.hidden=true;panel.innerHTML='<b>Тема</b>';bar.className='themes';
+function theme(k){if(!T[k])k='emerald';['--accent','--bg','--card','--line'].forEach((v,i)=>document.documentElement.style.setProperty(v,T[k][i+1]));
+bar.querySelectorAll('.dot').forEach(d=>d.setAttribute('aria-pressed',d.dataset.k===k));try{localStorage.setItem('mv_theme',k)}catch(e){}
+dispatchEvent(new Event('resize'))}
+for(const k in T){const b=document.createElement('button');b.type='button';b.className='dot';b.dataset.k=k;b.title=b.ariaLabel='Тема «'+T[k][0]+'»';b.style.background=T[k][1];b.onclick=()=>theme(k);bar.append(b)}
+panel.append(bar);gear.onclick=()=>panel.hidden=!panel.hidden;document.body.append(gear,panel);
+let cur='emerald';try{cur=localStorage.getItem('mv_theme')||cur}catch(e){}theme(cur);
 })();
 </script>
 </body>
